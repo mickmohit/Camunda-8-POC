@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0hqvljd" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.39.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.7.0">
+  <bpmn:process id="Process_0p8uxhf" name="user-task-two" isExecutable="true">
+    <bpmn:endEvent id="Event_162m7am">
+      <bpmn:incoming>Flow_1gydo06</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1bhil8x" sourceRef="Activity_15rm721" targetRef="service-session-task" />
+    <bpmn:sequenceFlow id="Flow_1gydo06" sourceRef="service-session-task-seond" targetRef="Event_162m7am" />
+    <bpmn:sequenceFlow id="Flow_1r7qis9" sourceRef="service-session-task" targetRef="service-session-task-seond" />
+    <bpmn:sequenceFlow id="Flow_1ruo7n2" sourceRef="StartEvent_1" targetRef="Activity_15rm721" />
+    <bpmn:serviceTask id="service-session-task" name="service-task">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="serviceEval" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1bhil8x</bpmn:incoming>
+      <bpmn:outgoing>Flow_1r7qis9</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="service-session-task-seond" name="service-task-second">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="serviceEvalSecond" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1r7qis9</bpmn:incoming>
+      <bpmn:outgoing>Flow_1gydo06</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_1ruo7n2</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Activity_15rm721" name="user-task">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1ruo7n2</bpmn:incoming>
+      <bpmn:outgoing>Flow_1bhil8x</bpmn:outgoing>
+    </bpmn:userTask>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_0p8uxhf">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="182" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1x7irru_di" bpmnElement="Activity_15rm721">
+        <dc:Bounds x="270" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0ao85uc_di" bpmnElement="service-session-task">
+        <dc:Bounds x="620" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0un95rq_di" bpmnElement="service-session-task-seond">
+        <dc:Bounds x="830" y="190" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_162m7am_di" bpmnElement="Event_162m7am">
+        <dc:Bounds x="1042" y="212" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1ruo7n2_di" bpmnElement="Flow_1ruo7n2">
+        <di:waypoint x="218" y="120" />
+        <di:waypoint x="270" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1bhil8x_di" bpmnElement="Flow_1bhil8x">
+        <di:waypoint x="370" y="120" />
+        <di:waypoint x="620" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1r7qis9_di" bpmnElement="Flow_1r7qis9">
+        <di:waypoint x="720" y="120" />
+        <di:waypoint x="780" y="120" />
+        <di:waypoint x="780" y="230" />
+        <di:waypoint x="830" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1gydo06_di" bpmnElement="Flow_1gydo06">
+        <di:waypoint x="930" y="230" />
+        <di:waypoint x="1042" y="230" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

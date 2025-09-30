@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.5.6</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>com.example</groupId>
+	<artifactId>demo</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>demo</name>
+	<description>Demo project for Spring Boot</description>
+	<url/>
+	<licenses>
+		<license/>
+	</licenses>
+	<developers>
+		<developer/>
+	</developers>
+	<scm>
+		<connection/>
+		<developerConnection/>
+		<tag/>
+		<url/>
+	</scm>
+	<properties>
+		<java.version>21</java.version>
+		<zeebe.version>8.5.3</zeebe.version>
+		<spring-zeebe.version>8.5.9</spring-zeebe.version>
+		<maven.compiler.source>${java.version}</maven.compiler.source>
+		<maven.compiler.target>${java.version}</maven.compiler.target>
+		<version.connector-http-json>8.5.4</version.connector-http-json>
+		<version.connector-sqs>0.20.2</version.connector-sqs>
+	</properties>
+
+	<!--		Do not use below 2 commented zeebee depedency with above connectos else camunda clients fails on startup-->
+<!--	<dependencyManagement>-->
+<!--		<dependencies>-->
+<!--			<dependency>-->
+<!--				<groupId>io.camunda</groupId>-->
+<!--				<artifactId>zeebe-bom</artifactId>-->
+<!--				<version>${zeebe.version}</version>-->
+<!--				<type>pom</type>-->
+<!--				<scope>import</scope>-->
+<!--			</dependency>-->
+<!--		</dependencies>-->
+<!--	</dependencyManagement>-->
+
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- Legacy -->
+<!--		<dependency>-->
+<!--			<groupId>io.camunda</groupId>-->
+<!--			<artifactId>spring-zeebe-starter</artifactId>-->
+<!--			<version>8.5.15</version>-->
+<!--		</dependency>-->
+		<!--		Do not use below 2 commented zeebee depedency with above connectos else camunda clients fails on startup-->
+<!--		<dependency>-->
+<!--			<groupId>io.camunda</groupId>-->
+<!--			<artifactId>spring-zeebe-starter</artifactId>-->
+<!--			<version>${spring-zeebe.version}</version>-->
+<!--		</dependency>-->
+
+<!--		<dependency>-->
+<!--			<groupId>io.camunda</groupId>-->
+<!--			<artifactId>zeebe-client-java</artifactId>-->
+<!--			<version>${zeebe.version}</version>-->
+<!--		</dependency>-->
+<!--		<dependency>-->
+<!--			<groupId>io.camunda.connector</groupId>-->
+<!--			<artifactId>connector-core</artifactId>-->
+<!--			<version>${spring-zeebe.version}</version>-->
+<!--			<scope>provided</scope>-->
+<!--		</dependency>-->
+		<dependency>
+			<groupId>io.camunda.connector</groupId>
+			<artifactId>connector-validation</artifactId>
+			<version>${spring-zeebe.version}</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>io.camunda.connector</groupId>
+			<artifactId>connector-http-base</artifactId>
+			<version>8.7.8</version>
+		</dependency>
+
+<!--		Do not use belwo connector sdk with above connectos else camunda clients fails on startup-->
+<!--		<dependency>-->
+<!--			<groupId>io.camunda.connector</groupId>-->
+<!--			<artifactId>spring-boot-starter-camunda-connectors</artifactId>-->
+<!--			<version>8.6.2</version>-->
+<!--		</dependency>-->
+
+
+		<!-- https://mvnrepository.com/artifact/org.camunda.bpm/camunda-engine-plugin-connect -->
+		<dependency>
+			<groupId>org.camunda.bpm</groupId>
+			<artifactId>camunda-engine-plugin-connect</artifactId>
+			<version>7.23.0</version>
+		</dependency>
+
+		<!-- New -->
+		<dependency>
+			<groupId>io.camunda</groupId>
+			<artifactId>spring-boot-starter-camunda-sdk</artifactId>
+			<version>8.7.13</version>
+			<exclusions>
+				<exclusion>
+					<groupId>com.auth0</groupId>
+					<artifactId>java-jwt</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>io.camunda</groupId>
+					<artifactId>zeebe-bpmn-model</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>com.squareup.okio</groupId>
+					<artifactId>okio</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<excludes>
+						<exclude>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
